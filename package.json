@@ -1,0 +1,19 @@
+{
+  "name": "movemark",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rental condition reports for Ontario student tenants: guided photos, move-in vs move-out comparison, PDF evidence report.",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "jspdf": "^2.5.2"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
