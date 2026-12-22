@@ -10,6 +10,7 @@ Rental condition reports for Ontario student tenants. Photograph your unit room 
 - **Live camera with a see-through overlay** of the move-in photo, so the move-out shot is taken from the same spot. Falls back to the phone camera or an upload.
 - **Change detection** (`src/compare.js`): brightness matching → shift alignment → block-wise SSIM → adaptive threshold → numbered regions. It also catches photos that are blank or show a different view and asks for a retake.
 - **PDF reports** (`src/report.js`): a move-in report, a move-out report, and a side-by-side comparison report. Each includes signature lines and an appendix of SHA-256 photo fingerprints.
+- **Before/after slider**: drag across any matched pair to compare it.
 - **Email to landlord**: saves the PDF and opens a pre-written email, so there's a dated record the landlord received it.
 - **"Your rights" page**: plain-language Ontario rules on deposits, damage vs. wear and tear, and Form L10, with sources (`src/rights.js`).
 - **Backup / restore** of all data as a JSON file.
@@ -29,6 +30,7 @@ The live camera needs HTTPS (or localhost). Over plain `http://` on your LAN, th
 
 ```
 src/main.js       views and router (vanilla JS, hash routes)
+src/ui/           landing page, icons, before/after slider, dialogs, illustration
 src/db.js         IndexedDB storage
 src/templates.js  room types and shot lists
 src/camera.js     live camera + overlay

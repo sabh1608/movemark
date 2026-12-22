@@ -26,7 +26,7 @@ export function openCamera({ title = 'Take photo', ghostUrl = null } = {}) {
     overlay.className = 'camera';
     overlay.innerHTML = `
       <div class="camera-top">
-        <button class="btn ghost-btn" data-act="cancel" aria-label="Cancel">✕</button>
+        <button class="btn ghost-btn" data-act="cancel" aria-label="Cancel">&times;</button>
         <div class="camera-title"></div>
         <span></span>
       </div>
@@ -36,7 +36,7 @@ export function openCamera({ title = 'Take photo', ghostUrl = null } = {}) {
         <div class="camera-msg" hidden></div>
       </div>
       <div class="camera-bottom">
-        <button class="btn small" data-act="upload">Use phone camera / upload</button>
+        <button class="btn small" data-act="upload">Upload a photo</button>
         <button class="shutter" data-act="snap" aria-label="Capture"></button>
         ${ghostUrl ? `<label class="ghost-toggle"><input type="range" min="0" max="80" value="40" aria-label="Move-in overlay opacity"> overlay</label>` : '<span></span>'}
       </div>`;
@@ -69,7 +69,7 @@ export function openCamera({ title = 'Take photo', ghostUrl = null } = {}) {
       video.srcObject = stream;
     } catch {
       msg.hidden = false;
-      msg.textContent = 'Live camera unavailable. Use your phone camera or upload instead.';
+      msg.textContent = 'Live camera unavailable. Upload a photo instead.';
       overlay.querySelector('[data-act="snap"]').disabled = true;
     }
 

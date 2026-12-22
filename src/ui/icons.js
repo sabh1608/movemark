@@ -1,0 +1,27 @@
+// Small line-icon set, drawn on a 24px grid.
+const P = {
+  camera: '<path d="M4 8h3l1.500-2.500h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.500"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  file: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+  compare: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 3v18M7 10v4M17 10v4"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  down: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  up: '<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',
+  trash: '<path d="M5 7h14M10 4h4M7 7l1 13h8l1-13"/>',
+  expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  Bedroom: '<path d="M3 19v-7M21 19v-4H3M21 15v-1a3 3 0 0 0-3-3h-7v4M3 6v6"/><circle cx="7" cy="11.500" r="1.700"/>',
+  Bathroom: '<path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/>',
+  Kitchen: '<path d="M7 3v7M4.500 3v4.500a2.500 2.500 0 0 0 5 0V3M7 10v11M17 13V3c-2.500 1-3.500 4-3.500 7 0 2 1 3 3.500 3v8"/>',
+  'Living room': '<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2"/>',
+  'Entry / hallway': '<path d="M6 21V3h12v18M3 21h18"/><circle cx="14.500" cy="12" r=".8"/>',
+  'Laundry / utility': '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13.500" r="4.500"/><path d="M7.500 6h2"/>',
+  'Balcony / outdoor': '<path d="M3 11h18M3 20h18M5 11v9M9.700 11v9M14.300 11v9M19 11v9M12 3v4M7 5l1.500 2M17 5l-1.500 2"/>',
+  Custom: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 9v6M9 12h6"/>',
+};
+export const icon = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${P[name] || P.Custom}</svg>`;
