@@ -140,6 +140,9 @@ a.btn.large:hover .ico { transform: translateX(4px); }
 .footer { background: var(--brand-deep); color: #c5dad4; border-top: 1px solid #24564e; padding: 26px 0 calc(26px + env(safe-area-inset-bottom)); font-size: .92rem; }
 .footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; }
 .footer strong { color: #fff; }
+.footer nav a[aria-current] { display: none; }
+#how { scroll-margin-top: 40px; }
+.topbar nav a[aria-current]:not(.btn) { color: var(--brand); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .footer nav { margin-left: auto; display: flex; gap: 24px; }
 .footer a { color: #fff; text-underline-offset: 4px; padding: 10px 0; }
 

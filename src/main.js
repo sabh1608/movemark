@@ -630,8 +630,34 @@ async function render() {
     page(`<div class="notice warn">Something went wrong: ${esc(e.message)}</div><a class="btn" href="#/">Home</a>`);
   }
   if (sameView) app.querySelector('.page')?.classList.add('still');
-  window.scrollTo(0, sameView ? scrollY : 0);
+  markCurrentLinks();
+  if (sameView) window.scrollTo(0, scrollY);
+  else scrollToStart();
 }
+
+const currentHref = () => (location.hash.length > 2 ? location.hash : '#/');
+
+// "How it works" opens the landing page at that section; every other view opens at the top.
+function scrollToStart(behavior = 'instant') {
+  const how = currentHref() === '#/about' && document.getElementById('how');
+  if (how) how.scrollIntoView({ behavior });
+  else window.scrollTo({ top: 0, behavior });
+}
+
+function markCurrentLinks() {
+  document.querySelectorAll('.topbar nav a, .footer nav a').forEach((a) => {
+    if (a.getAttribute('href') === currentHref()) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+}
+
+// A link to the view you're already on doesn't change the hash, so scroll back to its start instead.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#/"]');
+  if (!a || a.getAttribute('href') !== currentHref()) return;
+  e.preventDefault();
+  scrollToStart(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
+});
 
 window.addEventListener('hashchange', render);
 render();

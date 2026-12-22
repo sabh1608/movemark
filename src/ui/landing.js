@@ -40,7 +40,7 @@ export function landingHTML(hasRentals) {
     </div>
   </section>
 
-  <section class="wrap feature">
+  <section class="wrap feature" id="how">
     <div class="feature-copy">
       <h2>Line up the same shot, months apart</h2>
       <p>At move-out, your move-in photo appears as a see-through layer over the camera. Match the edges, press the shutter, and both photos show the same view.</p>
@@ -109,5 +109,5 @@ export const footerHTML = `
   <footer class="footer"><div class="wrap">
     <strong>MoveMark</strong>
     <span>General information, not legal advice.</span>
-    <nav><a href="#/about">How it works</a><a href="#/rights">Your rights</a></nav>
+    <nav><a href="#/">Home</a><a href="#/about">How it works</a><a href="#/rights">Your rights</a></nav>
   </div></footer>`;
